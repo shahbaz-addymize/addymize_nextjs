@@ -118,7 +118,7 @@ export default function AdminPage() {
         setSubmitting(false);
       }, 650);
     } catch {
-      setError('Cannot connect to API server. Make sure server is running on port 5000.');
+      setError(`Cannot connect to API server (${API_URL}). Please verify the backend is live and NEXT_PUBLIC_API_URL is set.`);
       setSubmitting(false);
     }
   };

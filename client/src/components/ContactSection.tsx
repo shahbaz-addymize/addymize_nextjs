@@ -87,7 +87,7 @@ export default function ContactSection({ data }: { data?: Record<string, any> })
         setMessage('');
       }
     } catch {
-      setStatus({ ok: false, msg: 'Could not reach server. Please ensure the Express server is running on port 5000.' });
+      setStatus({ ok: false, msg: `Could not reach API server (${API_URL}). Please try again later.` });
     } finally {
       setSending(false);
     }

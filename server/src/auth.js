@@ -72,6 +72,11 @@ export function parseCookies(req) {
   return out;
 }
 
+const IS_PROD_HTTPS = Boolean(process.env.VERCEL || process.env.NODE_ENV === 'production');
+const COOKIE_ATTRS = IS_PROD_HTTPS
+  ? 'HttpOnly; Path=/; SameSite=None; Secure'
+  : 'HttpOnly; Path=/; SameSite=Lax';
+
 export function issueSession(res, admin) {
   const token = signToken({
     email: admin.email,
@@ -80,13 +85,13 @@ export function issueSession(res, admin) {
   });
   res.setHeader(
     'Set-Cookie',
-    `${COOKIE_NAME}=${encodeURIComponent(token)}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${Math.floor(TOKEN_TTL_MS / 1000)}`
+    `${COOKIE_NAME}=${encodeURIComponent(token)}; ${COOKIE_ATTRS}; Max-Age=${Math.floor(TOKEN_TTL_MS / 1000)}`
   );
   return token;
 }
 
 export function clearSession(res) {
-  res.setHeader('Set-Cookie', `${COOKIE_NAME}=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0`);
+  res.setHeader('Set-Cookie', `${COOKIE_NAME}=; ${COOKIE_ATTRS}; Max-Age=0`);
 }
 
 export function getSessionUser(req) {
