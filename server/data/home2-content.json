@@ -1,0 +1,320 @@
+{
+    "sectionsEnabled": {
+        "banner": true,
+        "stats": true,
+        "about": true,
+        "products": true,
+        "services": true
+    },
+    "hero": {
+        "heading": "Innovative web solutions for a digital future",
+        "subheading": "High-speed UI/UX design, modular PHP engineering, and scalable digital growth.",
+        "primaryCta": {
+            "label": "Order Now",
+            "href": "#get-a-quote"
+        },
+        "secondaryCta": {
+            "label": "About Technology",
+            "href": "#technology"
+        },
+        "bottomText": "DRIVING INNOVATION AND DIGITAL GROWTH WORLDWIDE.",
+        "bottomLink": {
+            "label": "Explore More",
+            "href": "#explore"
+        },
+        "centerImage": "/AWS-1/frontend/assets/images/hero2-centerpiece-logo3d.png?v=6",
+        "features": [
+            {
+                "number": "001",
+                "title": "TrackoLab CRM & Sales Management",
+                "detail": "Manage leads, track sales, automate follow-ups and build stronger customer relationships with TrackoLab CRM software.",
+                "thumb": "/AWS-1/frontend/assets/uploads/media_20261224_064931_89e51031.webp"
+            },
+            {
+                "number": "002",
+                "title": "TrackoLab HRMS & Employee Management",
+                "detail": "Manage employees, GPS attendance, payroll and leave tracking with TrackoLab HRMS software.",
+                "thumb": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=400&q=80"
+            },
+            {
+                "number": "003",
+                "title": "Scalable Reliability",
+                "detail": "Built-in security, clean component structure, and effortless future expansion.",
+                "thumb": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80"
+            }
+        ],
+        "bgTheme": "emerald"
+    },
+    "stats": [
+        {
+            "value": "120+",
+            "label": "Projects Delivered",
+            "bg": "from-orange-100/85 via-orange-50/45 to-slate-50",
+            "valueColor": "text-orange-600"
+        },
+        {
+            "value": "98%",
+            "label": "Client Retention",
+            "bg": "from-sky-200/80 via-blue-50/50 to-slate-50",
+            "valueColor": "text-violet-700"
+        },
+        {
+            "value": "5+ Yrs",
+            "label": "Digital Experience",
+            "bg": "from-amber-100/85 via-orange-50/45 to-slate-50",
+            "valueColor": "text-orange-500"
+        },
+        {
+            "value": "24/7",
+            "label": "Dedicated Support",
+            "bg": "from-cyan-100/85 via-sky-50/45 to-slate-50",
+            "valueColor": "text-sky-600"
+        }
+    ],
+    "products": [
+        {
+            "tag": "CRM Suite",
+            "title": "Addymize CRM Pro",
+            "description": "Manage leads, automate follow-ups, and track sales pipelines in one clean dashboard.",
+            "href": "#crm-solutions",
+            "cardBg": "from-slate-950 via-sky-900 to-cyan-700",
+            "orbTop": "from-sky-300/30 to-transparent",
+            "orbBottom": "from-cyan-400/35 via-sky-300/10 to-transparent"
+        },
+        {
+            "tag": "Commerce",
+            "title": "E-Commerce Store Suite",
+            "description": "High-speed online storefront with inventory management, coupons, and instant checkout.",
+            "href": "#ecommerce-suite",
+            "cardBg": "from-orange-400 via-rose-500 to-indigo-950",
+            "orbTop": "from-amber-200/35 to-transparent",
+            "orbBottom": "from-rose-400/40 via-white/10 to-transparent"
+        },
+        {
+            "tag": "Cloud SaaS",
+            "title": "Custom SaaS Starter Kit",
+            "description": "Launch multi-tenant web apps faster with built-in auth, billing, and role permissions.",
+            "href": "#saas-tools",
+            "cardBg": "from-indigo-950 via-violet-800 to-sky-500",
+            "orbTop": "from-violet-300/30 to-transparent",
+            "orbBottom": "from-sky-300/35 via-white/10 to-transparent"
+        },
+        {
+            "tag": "Analytics",
+            "title": "Analytics & Billing Portal",
+            "description": "Track subscriptions, invoices, and real-time KPIs from one unified portal.",
+            "href": "#analytics-portal",
+            "cardBg": "from-emerald-950 via-teal-800 to-cyan-600",
+            "orbTop": "from-emerald-300/30 to-transparent",
+            "orbBottom": "from-teal-300/35 via-white/10 to-transparent"
+        }
+    ],
+    "services": [
+        {
+            "tag": "UI/UX & Brand",
+            "title": "UI/UX & Brand Design",
+            "description": "Modern, conversion-focused interfaces crafted to make your brand unforgettable.",
+            "href": "#web-design",
+            "cardBg": "from-rose-500 via-fuchsia-700 to-slate-950",
+            "orbTop": "from-amber-200/30 to-transparent",
+            "orbBottom": "from-pink-400/35 via-white/10 to-transparent"
+        },
+        {
+            "tag": "Engineering",
+            "title": "Custom PHP & Web Apps",
+            "description": "Fast, modular, and secure web applications engineered for scale.",
+            "href": "#web-development",
+            "cardBg": "from-slate-900 via-blue-900 to-sky-500",
+            "orbTop": "from-sky-200/30 to-transparent",
+            "orbBottom": "from-blue-400/35 via-white/10 to-transparent"
+        },
+        {
+            "tag": "Growth",
+            "title": "SEO & Digital Marketing",
+            "description": "Data-driven campaigns and technical SEO built to drive qualified traffic.",
+            "href": "#digital-marketing",
+            "cardBg": "from-amber-500 via-orange-600 to-stone-950",
+            "orbTop": "from-yellow-200/35 to-transparent",
+            "orbBottom": "from-orange-400/35 via-white/10 to-transparent"
+        },
+        {
+            "tag": "Infrastructure",
+            "title": "Cloud & Speed Optimization",
+            "description": "Core Web Vitals tuning, caching, and reliable cloud deployments.",
+            "href": "#cloud-speed",
+            "cardBg": "from-cyan-950 via-teal-700 to-emerald-500",
+            "orbTop": "from-cyan-200/30 to-transparent",
+            "orbBottom": "from-emerald-300/35 via-white/10 to-transparent"
+        }
+    ],
+    "about": {
+        "headingPrefix": "Who We Are &",
+        "headingHighlight": "What We Do",
+        "description": "At Addymize Web Solutions, we partner with startups and growing businesses to design, engineer and scale high-performing digital products. From custom web applications to SEO and digital marketing, we turn ideas into real results.",
+        "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+        "badgeTitle": "5+ Years of Digital Craft",
+        "badgeText": "Clean modular code, modern UI/UX, and measurable business growth.",
+        "ctaText": "Explore Our Services",
+        "ctaUrl": "#services",
+        "pillars": [
+            {
+                "icon": "code",
+                "title": "Custom Web Development",
+                "text": "Modern, scalable and responsive web applications."
+            },
+            {
+                "icon": "chart",
+                "title": "SEO & Digital Marketing",
+                "text": "Grow your online presence with data-driven strategies."
+            },
+            {
+                "icon": "users",
+                "title": "CRM & ERP Solutions",
+                "text": "Streamline your business with smart solutions."
+            },
+            {
+                "icon": "brush",
+                "title": "UI/UX Design",
+                "text": "Beautiful and user-friendly designs for better engagement."
+            }
+        ]
+    },
+    "industries": {
+        "eyebrow": "INDUSTRIES WE SERVE",
+        "headingPrefix": "Fields We Have",
+        "headingHighlight": "Worked In",
+        "industries": [
+            {
+                "icon": "building",
+                "title": "Real Estate",
+                "text": "Property listing portals, lead CRMs, and high-converting builder websites.",
+                "cardTheme": "bg-emerald-50/75 border-emerald-200/80 hover:border-emerald-400",
+                "bgImage": "/AWS-1/frontend/assets/uploads/media_20261224_113921_f19f94a0.webp"
+            },
+            {
+                "icon": "academic",
+                "title": "Education",
+                "text": "LMS platforms, student admission portals, and coaching institute websites.",
+                "cardTheme": "bg-amber-50/80 border-amber-200/80 hover:border-amber-400",
+                "bgImage": ""
+            },
+            {
+                "icon": "hospitality",
+                "title": "Hospitality",
+                "text": "Hotel booking engines, resort showcases, and restaurant ordering systems.",
+                "cardTheme": "bg-rose-50/80 border-rose-200/80 hover:border-rose-400",
+                "bgImage": ""
+            },
+            {
+                "icon": "marketing",
+                "title": "Digital Marketing",
+                "text": "SEO-ready landing pages, analytics dashboards, and conversion funnels.",
+                "cardTheme": "bg-green-50/75 border-green-200/80 hover:border-green-400",
+                "bgImage": ""
+            },
+            {
+                "icon": "health",
+                "title": "Healthcare",
+                "text": "Clinic appointment booking, doctor directories, and patient portals.",
+                "cardTheme": "bg-violet-50/80 border-violet-200/80 hover:border-violet-400",
+                "bgImage": ""
+            },
+            {
+                "icon": "retail",
+                "title": "E-Commerce & Retail",
+                "text": "Fast online storefronts with inventory sync and seamless checkout.",
+                "cardTheme": "bg-emerald-50/75 border-emerald-200/80 hover:border-emerald-400",
+                "bgImage": ""
+            },
+            {
+                "icon": "finance",
+                "title": "Finance & FinTech",
+                "text": "Secure client portals, automated invoicing, and KPI reporting tools.",
+                "cardTheme": "bg-emerald-50/75 border-emerald-200/80 hover:border-emerald-400",
+                "bgImage": ""
+            },
+            {
+                "icon": "travel",
+                "title": "Logistics & Travel",
+                "text": "Fleet tracking dashboards, itinerary builders, and booking platforms.",
+                "cardTheme": "bg-emerald-50/75 border-emerald-200/80 hover:border-emerald-400",
+                "bgImage": ""
+            }
+        ],
+        "bgOverlay": "dark"
+    },
+    "works": {
+        "eyebrow": "OUR WORKS",
+        "heading": "Case Studies, a selection of successful projects",
+        "categories": [
+            {
+                "id": "crm",
+                "label": "CRM & ERP",
+                "projects": [
+                    {
+                        "title": "Addymize CRM Suite",
+                        "image": "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1000&q=80",
+                        "href": "#case-studies"
+                    },
+                    {
+                        "title": "HRMS & Payroll Hub",
+                        "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80",
+                        "href": "#case-studies"
+                    }
+                ],
+                "peekImage": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                "id": "design",
+                "label": "Design",
+                "projects": [
+                    {
+                        "title": "Luxe Studio UI",
+                        "image": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1000&q=80",
+                        "href": "#case-studies"
+                    },
+                    {
+                        "title": "Ambian Brand Portal",
+                        "image": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1000&q=80",
+                        "href": "#case-studies"
+                    }
+                ],
+                "peekImage": "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                "id": "development",
+                "label": "Development",
+                "projects": [
+                    {
+                        "title": "FinFlow PHP Platform",
+                        "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80",
+                        "href": "#case-studies"
+                    },
+                    {
+                        "title": "CloudSync SaaS App",
+                        "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
+                        "href": "#case-studies"
+                    }
+                ],
+                "peekImage": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                "id": "marketing",
+                "label": "Digital Marketing",
+                "projects": [
+                    {
+                        "title": "The Ethnic Jewels",
+                        "image": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80",
+                        "href": "#case-studies"
+                    },
+                    {
+                        "title": "Ambian Studio",
+                        "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
+                        "href": "#case-studies"
+                    }
+                ],
+                "peekImage": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=600&q=80"
+            }
+        ]
+    }
+}

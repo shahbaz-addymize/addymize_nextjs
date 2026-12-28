@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" fill="none">
+  <defs>
+    <linearGradient id="legLeft" x1="12" y1="62" x2="36" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="45%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    <linearGradient id="legRight" x1="34" y1="10" x2="62" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#84cc16"/>
+      <stop offset="55%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="legInner" x1="18" y1="58" x2="39" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="72" height="72" rx="16" fill="#0f172a"/>
+  <path d="M13 59 L35 12" stroke="url(#legLeft)" stroke-width="8.5" stroke-linecap="round"/>
+  <path d="M35 12 L59 59" stroke="url(#legRight)" stroke-width="8.5" stroke-linecap="round"/>
+  <path d="M59 59 L39 49" stroke="url(#legRight)" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M16 58 L35 37" stroke="url(#legInner)" stroke-width="7.5" stroke-linecap="round"/>
+</svg>

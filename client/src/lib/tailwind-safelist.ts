@@ -1,0 +1,66 @@
+// Tailwind v4 statically scans source files for utility classes.
+// This safelist ensures dynamic theme classes loaded from MongoDB / JSON are always generated.
+export const DYNAMIC_TAILWIND_SAFELIST = [
+  // Product & Service card gradients
+  'from-slate-950 via-sky-900 to-cyan-700',
+  'from-orange-400 via-rose-500 to-indigo-950',
+  'from-indigo-950 via-violet-800 to-sky-500',
+  'from-emerald-950 via-teal-800 to-cyan-600',
+  'from-rose-500 via-fuchsia-700 to-slate-950',
+  'from-slate-900 via-blue-900 to-sky-500',
+  'from-amber-500 via-orange-600 to-stone-950',
+  'from-cyan-950 via-teal-700 to-emerald-500',
+  // Fallback gradient
+  'from-slate-900 via-sky-900 to-cyan-600',
+  // Orb top gradients
+  'from-sky-300/30 to-transparent',
+  'from-amber-200/35 to-transparent',
+  'from-violet-300/30 to-transparent',
+  'from-emerald-300/30 to-transparent',
+  'from-amber-200/30 to-transparent',
+  'from-sky-200/30 to-transparent',
+  'from-yellow-200/35 to-transparent',
+  'from-cyan-200/30 to-transparent',
+  'from-white/20 to-transparent',
+  // Orb bottom gradients
+  'from-cyan-400/35 via-sky-300/10 to-transparent',
+  'from-rose-400/40 via-white/10 to-transparent',
+  'from-sky-300/35 via-white/10 to-transparent',
+  'from-teal-300/35 via-white/10 to-transparent',
+  'from-pink-400/35 via-white/10 to-transparent',
+  'from-blue-400/35 via-white/10 to-transparent',
+  'from-orange-400/35 via-white/10 to-transparent',
+  'from-emerald-300/35 via-white/10 to-transparent',
+  'from-sky-400/35 via-white/10 to-transparent',
+  // Stats cards
+  'from-orange-100/85 via-orange-50/45 to-slate-50',
+  'from-sky-200/80 via-blue-50/50 to-slate-50',
+  'from-amber-100/85 via-orange-50/45 to-slate-50',
+  'from-cyan-100/85 via-sky-50/45 to-slate-50',
+  'text-orange-600',
+  'text-violet-700',
+  'text-orange-500',
+  'text-sky-600',
+  // Industry cards
+  'bg-emerald-50/75 border-emerald-200/80 hover:border-emerald-400',
+  'bg-amber-50/80 border-amber-200/80 hover:border-amber-400',
+  'bg-rose-50/80 border-rose-200/80 hover:border-rose-400',
+  'bg-green-50/75 border-green-200/80 hover:border-green-400',
+  'bg-violet-50/80 border-violet-200/80 hover:border-violet-400',
+  // Services page cards & dots
+  'bg-blue-50/70 border-blue-200/80 hover:border-blue-400',
+  'bg-blue-600',
+  'bg-emerald-50/70 border-emerald-200/80 hover:border-emerald-400',
+  'bg-emerald-600',
+  'bg-amber-50/75 border-amber-200/80 hover:border-amber-400',
+  'bg-amber-600',
+  'bg-rose-50/70 border-rose-200/80 hover:border-rose-400',
+  'bg-rose-600',
+  'bg-violet-50/70 border-violet-200/80 hover:border-violet-400',
+  'bg-violet-600',
+  'bg-cyan-50/70 border-cyan-200/80 hover:border-cyan-400',
+  'bg-cyan-600',
+  // Products page accent badges
+  'text-blue-600 bg-blue-50 border-blue-100',
+  'text-emerald-700 bg-emerald-50 border-emerald-100',
+];
