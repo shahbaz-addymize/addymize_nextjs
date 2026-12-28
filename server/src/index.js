@@ -132,6 +132,15 @@ const upload = multer({
   },
 });
 
+// Root route (prevents "Cannot GET /" when visiting backend URL directly)
+app.get('/', (_req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'Addymize Next.js API Server',
+    health: '/api/health',
+  });
+});
+
 // Health check
 app.get('/api/health', (_req, res) => {
   res.json({
