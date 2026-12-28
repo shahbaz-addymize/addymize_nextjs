@@ -30,7 +30,11 @@ app.disable('x-powered-by');
 const PORT = Number(process.env.PORT || 5000);
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:3000';
 const ALLOWED_ORIGINS = Array.from(
-  new Set([CLIENT_ORIGIN, 'http://localhost:3000', 'http://127.0.0.1:3000'])
+  new Set([
+    ...CLIENT_ORIGIN.split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean),
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+  ])
 );
 
 // Security response headers
@@ -75,12 +79,35 @@ const leadLimiter = createRateLimiter({
 
 app.use(
   cors({
-    origin: ALLOWED_ORIGINS,
+    origin: (origin, cb) => {
+      if (!origin) return cb(null, true);
+      const clean = origin.replace(/\/+$/, '');
+      if (ALLOWED_ORIGINS.includes(clean) || /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(clean)) {
+        return cb(null, true);
+      }
+      return cb(null, false);
+    },
     credentials: true,
   })
 );
 app.use(express.json({ limit: '5mb' }));
 app.use('/uploads', express.static(UPLOADS_DIR, { maxAge: '7d', etag: true }));
+
+// Ensure MongoDB connects on Vercel serverless cold starts
+let mongoInitPromise = null;
+app.use(async (_req, _res, next) => {
+  if (!isMongoConnected()) {
+    if (!mongoInitPromise) {
+      mongoInitPromise = connectMongo()
+        .catch((err) => console.error('[MongoDB] Connection failed:', err.message))
+        .finally(() => {
+          mongoInitPromise = null;
+        });
+    }
+    await mongoInitPromise;
+  }
+  next();
+});
 
 // Multer memory storage with strict image MIME-type filter
 const ALLOWED_IMAGE_TYPES = new Set([
@@ -576,4 +603,8 @@ async function startServer() {
   });
 }
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+export default app;
