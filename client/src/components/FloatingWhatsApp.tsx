@@ -43,7 +43,7 @@ export default function FloatingWhatsApp({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
-        className="group fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 inline-flex items-center justify-center hover:scale-110 active:scale-95 transition-[scale,transform] duration-200"
+        className="group fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[60] inline-flex items-center justify-center hover:scale-110 active:scale-95 transition-[scale,transform] duration-200"
       >
         {/* Desktop tooltip */}
         <span className="hidden md:inline-flex items-center gap-1.5 absolute right-[4.1rem] whitespace-nowrap px-3.5 py-1.5 rounded-full bg-slate-900/95 backdrop-blur-md text-white text-xs font-semibold shadow-xl opacity-0 translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition-[opacity,translate,transform] duration-200">
