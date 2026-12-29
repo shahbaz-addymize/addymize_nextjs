@@ -1337,83 +1337,140 @@ export function SettingsTab({
         </div>
       </div>
 
-      {/* Lead Email Notifications */}
+      {/* Email, Sender & Notifications (Leads + Payments + OTP) */}
       <div className={`${cardCls(dark)} space-y-4`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className={`text-sm font-bold ${dark ? 'text-white' : 'text-slate-900'}`}>
-              Lead Email Notifications (Self Mail)
+              Email Sender &amp; Notifications (Leads, Payments &amp; OTP)
             </h3>
             <p className={`text-xs mt-0.5 ${dark ? 'text-slate-400' : 'text-slate-500'}`}>
-              Receive instant Gmail alerts when a new lead arrives. The App Password locks automatically once saved.
+              Configure your outgoing sender (Hostinger SMTP / Gmail / custom) and choose where Lead &amp; Payment emails are delivered.
             </p>
           </div>
-          <label
-            className={`inline-flex items-center gap-3 cursor-pointer px-3.5 py-1.5 rounded-full border self-start sm:self-auto ${
-              dark ? 'bg-neutral-950 border-white/10' : 'bg-slate-50 border-slate-200'
-            }`}
-          >
-            <span className={`text-xs font-semibold ${notifyOn ? 'text-emerald-500' : 'text-slate-400'}`}>
-              {notifyOn ? 'Email ON' : 'Email OFF'}
-            </span>
-            <span className="relative inline-flex items-center">
-              <input
-                type="checkbox"
-                checked={notifyOn}
-                onChange={(e) => setSettings({ ...settings, leadNotifyEnabled: e.target.checked })}
-                className="sr-only peer"
-              />
-              <span className="w-10 h-5 bg-slate-600 rounded-full peer peer-checked:bg-emerald-500 transition-colors" />
-              <span className="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full shadow transition-[translate,transform] peer-checked:translate-x-5" />
-            </span>
-          </label>
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <label
+              className={`inline-flex items-center gap-2.5 cursor-pointer px-3 py-1.5 rounded-full border ${
+                dark ? 'bg-neutral-950 border-white/10' : 'bg-slate-50 border-slate-200'
+              }`}
+            >
+              <span className={`text-[11px] font-semibold ${notifyOn ? 'text-emerald-500' : 'text-slate-400'}`}>
+                {notifyOn ? 'Lead Mail ON' : 'Lead Mail OFF'}
+              </span>
+              <span className="relative inline-flex items-center">
+                <input
+                  type="checkbox"
+                  checked={notifyOn}
+                  onChange={(e) => setSettings({ ...settings, leadNotifyEnabled: e.target.checked })}
+                  className="sr-only peer"
+                />
+                <span className="w-9 h-5 bg-slate-600 rounded-full peer peer-checked:bg-emerald-500 transition-colors" />
+                <span className="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full shadow transition-[translate,transform] peer-checked:translate-x-4" />
+              </span>
+            </label>
+            <label
+              className={`inline-flex items-center gap-2.5 cursor-pointer px-3 py-1.5 rounded-full border ${
+                dark ? 'bg-neutral-950 border-white/10' : 'bg-slate-50 border-slate-200'
+              }`}
+            >
+              <span className={`text-[11px] font-semibold ${settings.paymentNotifyEnabled !== false ? 'text-emerald-500' : 'text-slate-400'}`}>
+                {settings.paymentNotifyEnabled !== false ? 'Pay Mail ON' : 'Pay Mail OFF'}
+              </span>
+              <span className="relative inline-flex items-center">
+                <input
+                  type="checkbox"
+                  checked={settings.paymentNotifyEnabled !== false}
+                  onChange={(e) => setSettings({ ...settings, paymentNotifyEnabled: e.target.checked })}
+                  className="sr-only peer"
+                />
+                <span className="w-9 h-5 bg-slate-600 rounded-full peer peer-checked:bg-emerald-500 transition-colors" />
+                <span className="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full shadow transition-[translate,transform] peer-checked:translate-x-4" />
+              </span>
+            </label>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Field label="Sender Gmail Address (outgoing email)" dark={dark}>
+          <Field label="SMTP Host (e.g. smtp.hostinger.com)" dark={dark}>
+            <input
+              type="text"
+              value={settings.smtpHost || ''}
+              onChange={(e) => setSettings({ ...settings, smtpHost: e.target.value })}
+              placeholder="smtp.hostinger.com (leave blank for Gmail)"
+              className={inputCls(dark)}
+            />
+          </Field>
+          <Field label="SMTP Port" dark={dark}>
+            <input
+              type="number"
+              value={settings.smtpPort ?? '465'}
+              onChange={(e) => setSettings({ ...settings, smtpPort: e.target.value })}
+              placeholder="465"
+              className={inputCls(dark)}
+            />
+          </Field>
+          <Field label="Sender Email / Username (SMTP Login)" dark={dark}>
             <input
               type="email"
               value={settings.smtpEmail || ''}
               onChange={(e) => setSettings({ ...settings, smtpEmail: e.target.value })}
-              placeholder="yourname@gmail.com"
+              placeholder="noreply@addymize.in"
               className={inputCls(dark)}
             />
           </Field>
-          <Field label={hasAppPass ? 'Gmail App Password (Saved & Locked)' : 'Gmail App Password (16-digit)'} dark={dark}>
-            {hasAppPass && !unlockPass ? (
-              <div className="flex items-center gap-2">
-                <input type="password" value="••••••••••••••••" disabled className={`${inputCls(dark)} opacity-60`} />
-                <button
-                  type="button"
-                  onClick={() => setUnlockPass(true)}
-                  className={`px-3 py-2.5 rounded-xl text-xs font-semibold cursor-pointer ${
-                    dark ? 'bg-white/10 hover:bg-white/15 text-slate-200' : 'bg-slate-200 hover:bg-slate-300 text-slate-700'
-                  }`}
-                >
-                  Change
-                </button>
-              </div>
-            ) : (
-              <input
-                type="password"
-                value={settings.smtpAppPassword || ''}
-                onChange={(e) => setSettings({ ...settings, smtpAppPassword: e.target.value })}
-                placeholder="xxxx xxxx xxxx xxxx"
-                className={inputCls(dark)}
-              />
-            )}
+          <Field label="From Email Address (Display Sender)" dark={dark}>
+            <input
+              type="email"
+              value={settings.smtpFrom || ''}
+              onChange={(e) => setSettings({ ...settings, smtpFrom: e.target.value })}
+              placeholder="noreply@addymize.in"
+              className={inputCls(dark)}
+            />
           </Field>
           <div className="md:col-span-2">
-            <Field label="Receive Leads On Emails (comma separated)" dark={dark}>
-              <input
-                type="text"
-                value={settings.leadNotifyToEmail || ''}
-                onChange={(e) => setSettings({ ...settings, leadNotifyToEmail: e.target.value })}
-                placeholder="leads@addymize.in"
-                className={inputCls(dark)}
-              />
+            <Field label={hasAppPass ? 'SMTP / App Password (Saved & Locked)' : 'SMTP / App Password'} dark={dark}>
+              {hasAppPass && !unlockPass ? (
+                <div className="flex items-center gap-2">
+                  <input type="password" value="••••••••••••••••" disabled className={`${inputCls(dark)} opacity-60`} />
+                  <button
+                    type="button"
+                    onClick={() => setUnlockPass(true)}
+                    className={`px-3 py-2.5 rounded-xl text-xs font-semibold cursor-pointer ${
+                      dark ? 'bg-white/10 hover:bg-white/15 text-slate-200' : 'bg-slate-200 hover:bg-slate-300 text-slate-700'
+                    }`}
+                  >
+                    Change
+                  </button>
+                </div>
+              ) : (
+                <input
+                  type="password"
+                  value={settings.smtpAppPassword || ''}
+                  onChange={(e) => setSettings({ ...settings, smtpAppPassword: e.target.value })}
+                  placeholder="Mailbox password or 16-digit Gmail App Password"
+                  className={inputCls(dark)}
+                />
+              )}
             </Field>
           </div>
+          <Field label="Receive Leads On Emails (comma separated)" dark={dark}>
+            <input
+              type="text"
+              value={settings.leadNotifyToEmail || ''}
+              onChange={(e) => setSettings({ ...settings, leadNotifyToEmail: e.target.value })}
+              placeholder="leads@addymize.in"
+              className={inputCls(dark)}
+            />
+          </Field>
+          <Field label="Receive Payment Alerts On Emails (comma separated)" dark={dark}>
+            <input
+              type="text"
+              value={settings.paymentNotifyToEmail || ''}
+              onChange={(e) => setSettings({ ...settings, paymentNotifyToEmail: e.target.value })}
+              placeholder="billing@addymize.in (optional fallback to Leads email)"
+              className={inputCls(dark)}
+            />
+          </Field>
           <div className="md:col-span-2">
             <Field label="Forgot Password Recovery Emails (comma separated)" dark={dark}>
               <input

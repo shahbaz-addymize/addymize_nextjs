@@ -14,7 +14,7 @@ import {
   writeData,
 } from './db.js';
 import { isCloudinaryConfigured, uploadBufferToCloudinary } from './cloudinary.js';
-import { sendLeadEmail, sendOtpEmail } from './mailer.js';
+import { sendLeadEmail, sendOtpEmail, sendPaymentEmail } from './mailer.js';
 import {
   clearSession,
   getAdminRecord,
@@ -283,7 +283,11 @@ function sanitizePublicSettings(settings) {
   const {
     smtpAppPassword,
     smtpEmail,
+    smtpHost,
+    smtpPort,
+    smtpFrom,
     leadNotifyToEmail,
+    paymentNotifyToEmail,
     forgotPasswordEmails,
     ...safe
   } = settings;
@@ -547,6 +551,40 @@ app.delete('/api/leads/:id', requireAuth, async (req, res) => {
 });
 
 // --- PAYMENTS ---
+app.post('/api/payments/notify', leadLimiter, async (req, res) => {
+  const entry = {
+    id: `PAY${crypto.randomBytes(4).toString('hex').toUpperCase()}`,
+    name: String(req.body?.name || '').trim(),
+    email: String(req.body?.email || '').trim(),
+    phone: String(req.body?.phone || '').trim(),
+    amount_inr: Number(req.body?.amount_inr || req.body?.amount || 0),
+    payment_id: String(req.body?.payment_id || '').trim(),
+    order_id: String(req.body?.order_id || '').trim(),
+    note: String(req.body?.note || '').trim(),
+    status: String(req.body?.status || 'paid').trim().toLowerCase(),
+    created_at: new Date().toISOString().replace('T', ' ').slice(0, 19),
+  };
+
+  if (!entry.amount_inr || entry.amount_inr <= 0) {
+    return res.status(400).json({ success: false, message: 'Valid payment amount is required.' });
+  }
+
+  const payments = (await readData('payments', [])) || [];
+  payments.unshift(entry);
+  await writeData('payments', payments);
+
+  let emailSent = false;
+  try {
+    const settings = (await readData('site_settings', {})) || {};
+    const mailRes = await sendPaymentEmail({ payment: entry, settings });
+    emailSent = Boolean(mailRes.sent);
+  } catch (mailErr) {
+    console.error('[Payment Email Error]', mailErr.message);
+  }
+
+  res.status(201).json({ success: true, payment: entry, emailSent });
+});
+
 app.get('/api/payments', requireAuth, async (_req, res) => {
   res.json({ success: true, payments: (await readData('payments', [])) || [] });
 });

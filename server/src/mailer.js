@@ -11,30 +11,50 @@ function escapeHtml(str) {
 }
 
 function buildTransporter(settings = {}) {
-  const fromEmail = (process.env.SMTP_FROM || DEFAULT_FROM).trim();
-  const host = (process.env.SMTP_HOST || '').trim();
-  const port = Number(process.env.SMTP_PORT || 465);
+  const customFrom = String(settings.smtpFrom || '').trim();
+  const envFrom = (process.env.SMTP_FROM || '').trim();
+  const fromEmail = customFrom || envFrom || DEFAULT_FROM;
+
+  const envHost = (process.env.SMTP_HOST || '').trim();
+  const envPort = Number(process.env.SMTP_PORT || 465);
   const envUser = (process.env.SMTP_USER || '').trim();
   const envPass = (process.env.SMTP_PASS || '').trim();
 
+  const settingsHost = String(settings.smtpHost || '').trim();
+  const settingsPort = Number(settings.smtpPort || 465);
   const settingsUser = String(settings.smtpEmail || '').trim();
-  const settingsPass = String(settings.smtpAppPassword || '').trim();
+  const settingsPass = String(settings.smtpAppPassword || '').replace(/\s+/g, '');
 
-  if (host && envUser && envPass && !envPass.includes('your_')) {
+  // Priority 1: Admin Settings custom SMTP (Hostinger / Zoho / Gmail / custom)
+  if (settingsHost && settingsUser && settingsPass) {
     return {
-      fromEmail: envUser.includes('@') && fromEmail === DEFAULT_FROM && host.includes('gmail') ? envUser : fromEmail,
+      fromEmail: customFrom || settingsUser,
       transporter: nodemailer.createTransport({
-        host,
-        port,
-        secure: port === 465,
+        host: settingsHost,
+        port: settingsPort || 465,
+        secure: (settingsPort || 465) === 465,
+        auth: { user: settingsUser, pass: settingsPass },
+      }),
+    };
+  }
+
+  // Priority 2: Server environment SMTP_* (when real password is set)
+  if (envHost && envUser && envPass && !envPass.includes('your_')) {
+    return {
+      fromEmail: fromEmail || envUser,
+      transporter: nodemailer.createTransport({
+        host: envHost,
+        port: envPort,
+        secure: envPort === 465,
         auth: { user: envUser, pass: envPass },
       }),
     };
   }
 
+  // Priority 3: Admin Settings Gmail App Password
   if (settingsUser && settingsPass) {
     return {
-      fromEmail: settingsUser,
+      fromEmail: customFrom || settingsUser,
       transporter: nodemailer.createTransport({
         service: 'gmail',
         auth: { user: settingsUser, pass: settingsPass },
@@ -51,7 +71,7 @@ export async function sendOtpEmail({ to, otp, settings = {} }) {
   if (!transporter) {
     return {
       sent: false,
-      reason: 'SMTP credentials not configured (add SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS in Vercel Backend Environment Variables or Gmail App Password in Admin Settings).',
+      reason: 'SMTP credentials not configured (add Sender Host/Email/Password in Admin Settings or SMTP_* in Vercel Backend Environment Variables).',
     };
   }
 
@@ -123,6 +143,75 @@ export async function sendLeadEmail({ lead, settings = {} }) {
             <p style="margin:0 0 8px;"><strong>Phone:</strong> ${escapeHtml(lead.phone || '-')}</p>
             <p style="margin:0 0 8px;"><strong>Service / Product:</strong> ${escapeHtml(lead.interest || '-')}</p>
             <p style="margin:0;"><strong>Message:</strong><br/>${escapeHtml(lead.message || '-')}</p>
+          </div>
+        </div>
+      </div>
+    `,
+  });
+
+  return { sent: true, to: recipients };
+}
+
+export async function sendPaymentEmail({ payment, settings = {} }) {
+  if (settings?.paymentNotifyEnabled === false) {
+    return { sent: false, reason: 'Payment notifications disabled.' };
+  }
+
+  const recipients = String(
+    settings.paymentNotifyToEmail ||
+      settings.leadNotifyToEmail ||
+      settings.smtpEmail ||
+      process.env.SMTP_USER ||
+      ''
+  )
+    .split(/[\s,;]+/)
+    .map((e) => e.trim())
+    .filter((e) => e.includes('@'));
+
+  if (!recipients.length) {
+    return { sent: false, reason: 'No payment recipient email configured.' };
+  }
+
+  const { transporter, fromEmail } = buildTransporter(settings);
+  if (!transporter) {
+    return { sent: false, reason: 'SMTP credentials not configured.' };
+  }
+
+  const amountStr = Number(payment.amount_inr || payment.amount || 0).toLocaleString('en-IN', {
+    minimumFractionDigits: 2,
+  });
+
+  await transporter.sendMail({
+    from: `"Addymize Payments" <${fromEmail}>`,
+    to: recipients.join(', '),
+    replyTo: payment.email || undefined,
+    subject: `Payment Received: ₹${amountStr} — ${payment.name || 'Client'}`,
+    text: [
+      `New Payment Received`,
+      `Amount: INR ${amountStr}`,
+      `Status: ${payment.status || 'paid'}`,
+      `Name: ${payment.name || '-'}`,
+      `Email: ${payment.email || '-'}`,
+      `Phone: ${payment.phone || '-'}`,
+      `Payment ID: ${payment.payment_id || '-'}`,
+      `Order ID: ${payment.order_id || '-'}`,
+      `Note: ${payment.note || '-'}`,
+      `Time: ${payment.created_at || '-'}`,
+    ].join('\n'),
+    html: `
+      <div style="font-family:Inter,Arial,sans-serif;background:#f1f5f9;padding:24px;">
+        <div style="max-width:520px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;">
+          <div style="background:#065f46;color:#ffffff;padding:18px 24px;">
+            <h2 style="margin:0;font-size:18px;">Payment Received — ₹${escapeHtml(amountStr)}</h2>
+            <p style="margin:4px 0 0;font-size:12px;color:#d1fae5;">Status: ${escapeHtml(String(payment.status || 'paid').toUpperCase())} · ${escapeHtml(payment.created_at || '')}</p>
+          </div>
+          <div style="padding:22px 24px;color:#0f172a;font-size:14px;line-height:1.6;">
+            <p style="margin:0 0 8px;"><strong>Client Name:</strong> ${escapeHtml(payment.name || '-')}</p>
+            <p style="margin:0 0 8px;"><strong>Email:</strong> ${escapeHtml(payment.email || '-')}</p>
+            <p style="margin:0 0 8px;"><strong>Phone:</strong> ${escapeHtml(payment.phone || '-')}</p>
+            <p style="margin:0 0 8px;"><strong>Payment ID:</strong> ${escapeHtml(payment.payment_id || '-')}</p>
+            <p style="margin:0 0 8px;"><strong>Order ID:</strong> ${escapeHtml(payment.order_id || '-')}</p>
+            <p style="margin:0;"><strong>Purpose / Note:</strong> ${escapeHtml(payment.note || '-')}</p>
           </div>
         </div>
       </div>
