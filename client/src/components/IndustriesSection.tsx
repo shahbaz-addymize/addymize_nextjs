@@ -86,7 +86,7 @@ export default function IndustriesSection({ data }: { data?: Record<string, any>
                 data-idx={idx}
                 data-open-popup={item.title}
                 style={{ transitionDelay: `${delayMs}ms` }}
-                className={`group relative overflow-hidden rounded-2xl border p-6 aspect-[16/10] min-h-[205px] flex flex-col justify-center text-center transform-gpu will-change-[translate,scale,opacity] transition-[translate,scale,transform,opacity,border-color,box-shadow] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-md ${cardTheme} ${
+                className={`group relative overflow-hidden rounded-2xl border p-5 sm:p-6 w-full min-w-0 min-h-[195px] sm:min-h-[210px] flex flex-col justify-center text-center transform-gpu will-change-[translate,scale,opacity] transition-[translate,scale,transform,opacity,border-color,box-shadow] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-md ${cardTheme} ${
                   isVisible ? 'opacity-100 scale-100 translate-x-0' : `opacity-0 scale-95 ${hiddenOffset}`
                 }`}
               >
