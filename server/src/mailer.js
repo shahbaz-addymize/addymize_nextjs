@@ -10,10 +10,23 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function buildTransporter(settings = {}) {
+function getFromEmail(settings = {}) {
   const customFrom = String(settings.smtpFrom || '').trim();
   const envFrom = (process.env.SMTP_FROM || '').trim();
-  const fromEmail = customFrom || envFrom || DEFAULT_FROM;
+  return customFrom || envFrom || DEFAULT_FROM;
+}
+
+function getResendApiKey(settings = {}) {
+  const sKey = String(settings.resendApiKey || '').trim();
+  if (sKey && !sKey.includes('your_')) return sKey;
+  const eKey = (process.env.RESEND_API_KEY || '').trim();
+  if (eKey && !eKey.includes('your_')) return eKey;
+  return '';
+}
+
+function buildTransporter(settings = {}) {
+  const customFrom = String(settings.smtpFrom || '').trim();
+  const fromEmail = getFromEmail(settings);
 
   const envHost = (process.env.SMTP_HOST || '').trim();
   const envPort = Number(process.env.SMTP_PORT || 465);
@@ -25,7 +38,7 @@ function buildTransporter(settings = {}) {
   const settingsUser = String(settings.smtpEmail || '').trim();
   const settingsPass = String(settings.smtpAppPassword || '').replace(/\s+/g, '');
 
-  // Priority 1: Admin Settings custom SMTP (Hostinger / Zoho / Gmail / custom)
+  // Priority 1: Admin Settings custom SMTP
   if (settingsHost && settingsUser && settingsPass) {
     return {
       fromEmail: customFrom || settingsUser,
@@ -65,18 +78,68 @@ function buildTransporter(settings = {}) {
   return { transporter: null, fromEmail };
 }
 
-export async function sendOtpEmail({ to, otp, settings = {} }) {
-  const { transporter, fromEmail } = buildTransporter(settings);
+async function sendEmail({ fromName, to, replyTo, subject, text, html, settings = {} }) {
+  const recipients = Array.isArray(to)
+    ? to.filter(Boolean)
+    : String(to || '')
+        .split(/[\s,;]+/)
+        .map((e) => e.trim())
+        .filter((e) => e.includes('@'));
 
+  if (!recipients.length) {
+    return { sent: false, reason: 'No recipient email configured.' };
+  }
+
+  // Priority 1: Resend API (fast, reliable, zero SMTP config needed on Vercel)
+  const resendKey = getResendApiKey(settings);
+  if (resendKey) {
+    const fromEmail = getFromEmail(settings);
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${resendKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: `${fromName} <${fromEmail}>`,
+        to: recipients,
+        ...(replyTo ? { reply_to: replyTo } : {}),
+        subject,
+        text,
+        html,
+      }),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(json?.message || json?.error?.message || `Resend API error (${res.status})`);
+    }
+    return { sent: true, from: fromEmail, provider: 'resend' };
+  }
+
+  // Priority 2+: SMTP fallback
+  const { transporter, fromEmail } = buildTransporter(settings);
   if (!transporter) {
     return {
       sent: false,
-      reason: 'SMTP credentials not configured (add Sender Host/Email/Password in Admin Settings or SMTP_* in Vercel Backend Environment Variables).',
+      reason: 'Email sender not configured (add Resend API Key or SMTP credentials in Admin Settings / Vercel env).',
     };
   }
 
   await transporter.sendMail({
-    from: `"Addymize Admin" <${fromEmail}>`,
+    from: `"${fromName}" <${fromEmail}>`,
+    to: recipients.join(', '),
+    replyTo: replyTo || undefined,
+    subject,
+    text,
+    html,
+  });
+
+  return { sent: true, from: fromEmail, provider: 'smtp' };
+}
+
+export async function sendOtpEmail({ to, otp, settings = {} }) {
+  return sendEmail({
+    fromName: 'Addymize Admin',
     to,
     subject: `Your Admin Password Reset OTP: ${otp}`,
     text: `Your Addymize Admin password reset OTP is ${otp}. This code expires in 10 minutes.`,
@@ -88,13 +151,12 @@ export async function sendOtpEmail({ to, otp, settings = {} }) {
           <div style="background:#0a0a0a;border:1px solid #334155;border-radius:12px;padding:16px;text-align:center;letter-spacing:8px;font-size:28px;font-weight:800;color:#e2ff3d;">
             ${escapeHtml(otp)}
           </div>
-          <p style="margin:20px 0 0;font-size:11px;color:#64748b;">Sent from ${escapeHtml(fromEmail)} · If you didn't request this, ignore this email.</p>
+          <p style="margin:20px 0 0;font-size:11px;color:#64748b;">Sent from ${escapeHtml(getFromEmail(settings))} · If you didn't request this, ignore this email.</p>
         </div>
       </div>
     `,
+    settings,
   });
-
-  return { sent: true, from: fromEmail };
 }
 
 export async function sendLeadEmail({ lead, settings = {} }) {
@@ -102,23 +164,10 @@ export async function sendLeadEmail({ lead, settings = {} }) {
     return { sent: false, reason: 'Lead notifications disabled.' };
   }
 
-  const recipients = String(settings.leadNotifyToEmail || settings.smtpEmail || process.env.SMTP_USER || '')
-    .split(/[\s,;]+/)
-    .map((e) => e.trim())
-    .filter((e) => e.includes('@'));
-
-  if (!recipients.length) {
-    return { sent: false, reason: 'No lead recipient email configured.' };
-  }
-
-  const { transporter, fromEmail } = buildTransporter(settings);
-  if (!transporter) {
-    return { sent: false, reason: 'SMTP credentials not configured.' };
-  }
-
-  await transporter.sendMail({
-    from: `"Addymize Website" <${fromEmail}>`,
-    to: recipients.join(', '),
+  const to = settings.leadNotifyToEmail || settings.smtpEmail || process.env.SMTP_USER || '';
+  return sendEmail({
+    fromName: 'Addymize Website',
+    to,
     replyTo: lead.email || undefined,
     subject: `New Lead: ${lead.name} (${lead.interest || 'Website Inquiry'})`,
     text: [
@@ -147,9 +196,8 @@ export async function sendLeadEmail({ lead, settings = {} }) {
         </div>
       </div>
     `,
+    settings,
   });
-
-  return { sent: true, to: recipients };
 }
 
 export async function sendPaymentEmail({ payment, settings = {} }) {
@@ -157,33 +205,20 @@ export async function sendPaymentEmail({ payment, settings = {} }) {
     return { sent: false, reason: 'Payment notifications disabled.' };
   }
 
-  const recipients = String(
+  const to =
     settings.paymentNotifyToEmail ||
-      settings.leadNotifyToEmail ||
-      settings.smtpEmail ||
-      process.env.SMTP_USER ||
-      ''
-  )
-    .split(/[\s,;]+/)
-    .map((e) => e.trim())
-    .filter((e) => e.includes('@'));
-
-  if (!recipients.length) {
-    return { sent: false, reason: 'No payment recipient email configured.' };
-  }
-
-  const { transporter, fromEmail } = buildTransporter(settings);
-  if (!transporter) {
-    return { sent: false, reason: 'SMTP credentials not configured.' };
-  }
+    settings.leadNotifyToEmail ||
+    settings.smtpEmail ||
+    process.env.SMTP_USER ||
+    '';
 
   const amountStr = Number(payment.amount_inr || payment.amount || 0).toLocaleString('en-IN', {
     minimumFractionDigits: 2,
   });
 
-  await transporter.sendMail({
-    from: `"Addymize Payments" <${fromEmail}>`,
-    to: recipients.join(', '),
+  return sendEmail({
+    fromName: 'Addymize Payments',
+    to,
     replyTo: payment.email || undefined,
     subject: `Payment Received: ₹${amountStr} — ${payment.name || 'Client'}`,
     text: [
@@ -216,7 +251,6 @@ export async function sendPaymentEmail({ payment, settings = {} }) {
         </div>
       </div>
     `,
+    settings,
   });
-
-  return { sent: true, to: recipients };
 }

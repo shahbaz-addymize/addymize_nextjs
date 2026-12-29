@@ -1391,6 +1391,17 @@ export function SettingsTab({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="md:col-span-2">
+            <Field label={settings.hasResendKey ? 'Resend API Key (Saved & Locked — Recommended)' : 'Resend API Key (Recommended — e.g. re_xxxxxxxx)'} dark={dark}>
+              <input
+                type="password"
+                value={settings.resendApiKey || ''}
+                onChange={(e) => setSettings({ ...settings, resendApiKey: e.target.value })}
+                placeholder={settings.hasResendKey ? 'Leave blank to keep saved Resend API Key' : 'Paste your Resend API Key (re_...)'}
+                className={`${inputCls(dark)} font-mono`}
+              />
+            </Field>
+          </div>
           <Field label="SMTP Host (e.g. smtp.hostinger.com)" dark={dark}>
             <input
               type="text"

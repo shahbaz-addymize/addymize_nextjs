@@ -282,6 +282,7 @@ function sanitizePublicSettings(settings) {
   if (!settings || typeof settings !== 'object') return {};
   const {
     smtpAppPassword,
+    resendApiKey,
     smtpEmail,
     smtpHost,
     smtpPort,
@@ -291,7 +292,11 @@ function sanitizePublicSettings(settings) {
     forgotPasswordEmails,
     ...safe
   } = settings;
-  return { ...safe, hasAppPassword: Boolean(smtpAppPassword) };
+  return {
+    ...safe,
+    hasAppPassword: Boolean(smtpAppPassword),
+    hasResendKey: Boolean(resendApiKey),
+  };
 }
 
 app.get('/api/content/:key', async (req, res) => {
@@ -346,6 +351,9 @@ app.put('/api/content/:key', requireAuth, async (req, res) => {
     const prev = (await readData('site_settings', {})) || {};
     if (!incoming.smtpAppPassword) {
       incoming.smtpAppPassword = prev.smtpAppPassword || '';
+    }
+    if (!incoming.resendApiKey) {
+      incoming.resendApiKey = prev.resendApiKey || '';
     }
   }
   if (key === 'payment_settings') {
