@@ -14,7 +14,7 @@ import {
   writeData,
 } from './db.js';
 import { isCloudinaryConfigured, uploadBufferToCloudinary } from './cloudinary.js';
-import { sendOtpEmail } from './mailer.js';
+import { sendLeadEmail, sendOtpEmail } from './mailer.js';
 import {
   clearSession,
   getAdminRecord,
@@ -224,15 +224,15 @@ app.post('/api/auth/forgot-password', authLimiter, async (req, res) => {
           message: `6-digit OTP sent from ${mailRes.from} to ${email}.`,
         });
       }
-      return res.json({
-        success: true,
-        message: 'OTP generated (check server console; configure SMTP in server/.env to send email).',
+      return res.status(503).json({
+        success: false,
+        message: mailRes.reason || 'SMTP not configured on server.',
       });
     } catch (mailErr) {
       console.error('[SMTP Send Error]', mailErr.message);
-      return res.json({
-        success: true,
-        message: 'OTP generated (email delivery failed — check SMTP settings or server console).',
+      return res.status(502).json({
+        success: false,
+        message: `Email delivery failed: ${mailErr.message}`,
       });
     }
   }
@@ -506,6 +506,14 @@ app.post('/api/leads', leadLimiter, async (req, res) => {
   };
   leads.unshift(entry);
   await writeData('leads', leads);
+
+  // Send instant lead email alert if enabled in Admin Settings
+  try {
+    const settings = (await readData('site_settings', {})) || {};
+    await sendLeadEmail({ lead: entry, settings });
+  } catch (mailErr) {
+    console.error('[Lead Email Error]', mailErr.message);
+  }
 
   res.status(201).json({
     success: true,

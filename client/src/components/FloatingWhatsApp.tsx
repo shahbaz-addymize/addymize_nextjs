@@ -10,8 +10,9 @@ export default function FloatingWhatsApp({
   message?: string;
 }) {
   if (!enabled) return null;
-  const digits = String(phone || '').replace(/\D+/g, '');
-  if (!digits) return null;
+  const rawDigits = String(phone || '').replace(/\D+/g, '');
+  if (!rawDigits) return null;
+  const digits = rawDigits.length === 10 ? `91${rawDigits}` : rawDigits;
 
   const text = String(message || 'Hi! I would like to discuss a project with Addymize.').trim();
   const href = `https://wa.me/${digits}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
