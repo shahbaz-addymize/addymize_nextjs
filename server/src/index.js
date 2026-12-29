@@ -276,6 +276,7 @@ const PUBLIC_KEYS = new Set([
   'site_footer',
   'legal_pages',
   'site_settings',
+  'payment_settings',
 ]);
 
 function sanitizePublicSettings(settings) {
