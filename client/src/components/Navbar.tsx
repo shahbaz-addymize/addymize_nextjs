@@ -302,10 +302,6 @@ export default function Navbar({
                     : 'bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-[0_8px_22px_-6px_rgba(14,165,233,0.75)] ring-1 ring-white/45 hover:from-blue-500 hover:to-cyan-400'
                 }`}
               >
-                <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e2ff3d] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#e2ff3d] ring-2 ring-white" />
-                </span>
                 <svg
                   className="nav-phone-anim w-4 h-4 shrink-0"
                   fill="currentColor"
