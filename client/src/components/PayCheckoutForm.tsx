@@ -5,9 +5,17 @@ import { useState } from 'react';
 export default function PayCheckoutForm({
   isReady,
   businessName,
+  btnText,
+  btnBg,
+  btnTextColor,
+  footerNote,
 }: {
   isReady: boolean;
   businessName?: string;
+  btnText?: string;
+  btnBg?: string;
+  btnTextColor?: string;
+  footerNote?: string;
 }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -124,14 +132,22 @@ export default function PayCheckoutForm({
         <button
           type="submit"
           disabled={!isReady || loading}
+          style={
+            isReady
+              ? {
+                  ...(btnBg ? { backgroundColor: btnBg } : {}),
+                  ...(btnTextColor ? { color: btnTextColor } : {}),
+                }
+              : undefined
+          }
           className="w-full py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-sm font-bold uppercase tracking-wider shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer"
         >
-          <span>{loading ? 'Processing...' : 'Pay Securely'}</span>
+          <span>{loading ? 'Processing...' : String(btnText || '').trim() || 'Pay Securely'}</span>
           <span aria-hidden="true">→</span>
         </button>
 
         <p className="text-[11px] text-slate-400 text-center pt-1">
-          256-bit SSL encrypted checkout · UPI · Cards · Netbanking · Wallets
+          {String(footerNote || '').trim() || '256-bit SSL encrypted checkout · UPI · Cards · Netbanking · Wallets'}
         </p>
       </form>
     </div>

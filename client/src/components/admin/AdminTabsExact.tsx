@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Field, ImageUploadInput, cardCls, inputCls } from './AdminUI';
+import { BtnColorControl, Field, ImageUploadInput, ThemeSwatches, cardCls, inputCls } from './AdminUI';
 
 function PillSaveBtn({ label, dark, onClick }: { label: string; dark: boolean; onClick: () => void }) {
   return (
@@ -942,6 +942,90 @@ export function PaymentsTab({
             Tip: In <strong>Footer → Payments</strong>, set Button URL to <code>/pay</code>.
           </p>
           <PillSaveBtn label="Save Payment Settings" dark={dark} onClick={onSaveSettings} />
+        </div>
+      </div>
+
+      {/* /pay Page UI Controller */}
+      <div className={`${cardCls(dark)} space-y-4`}>
+        <div>
+          <h3 className={`text-sm font-bold ${dark ? 'text-white' : 'text-slate-900'}`}>
+            /pay Page UI Controls
+          </h3>
+          <p className="text-[11px] text-slate-400 mt-0.5">
+            Customize the Payment page banner, colors, button text, and checkout note.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <Field label="Banner Heading" dark={dark}>
+            <input
+              type="text"
+              value={paySettings.payHeading ?? 'Make a Payment'}
+              onChange={(e) => setPaySettings({ ...paySettings, payHeading: e.target.value })}
+              placeholder="Make a Payment"
+              className={inputCls(dark)}
+            />
+          </Field>
+          <Field label="Pay Button Text" dark={dark}>
+            <input
+              type="text"
+              value={paySettings.payBtnText ?? 'Pay Securely'}
+              onChange={(e) => setPaySettings({ ...paySettings, payBtnText: e.target.value })}
+              placeholder="Pay Securely"
+              className={inputCls(dark)}
+            />
+          </Field>
+          <div className="md:col-span-2">
+            <Field label="Banner Subheading" dark={dark}>
+              <input
+                type="text"
+                value={
+                  paySettings.paySubheading ??
+                  'Quick & secure project or invoice payment via UPI, QR Code, Credit/Debit Cards, and Netbanking.'
+                }
+                onChange={(e) => setPaySettings({ ...paySettings, paySubheading: e.target.value })}
+                className={inputCls(dark)}
+              />
+            </Field>
+          </div>
+          <div className="md:col-span-2">
+            <Field label="Footer Security Note (below button)" dark={dark}>
+              <input
+                type="text"
+                value={
+                  paySettings.payFooterNote ??
+                  '256-bit SSL encrypted checkout · UPI · Cards · Netbanking · Wallets'
+                }
+                onChange={(e) => setPaySettings({ ...paySettings, payFooterNote: e.target.value })}
+                className={inputCls(dark)}
+              />
+            </Field>
+          </div>
+          <div className="md:col-span-2">
+            <BtnColorControl
+              label="Pay Button Colors"
+              bgValue={paySettings.payBtnBg}
+              textValue={paySettings.payBtnTextColor}
+              onBgChange={(payBtnBg) => setPaySettings({ ...paySettings, payBtnBg })}
+              onTextChange={(payBtnTextColor) => setPaySettings({ ...paySettings, payBtnTextColor })}
+              dark={dark}
+              defaultBg="#f59e0b"
+              defaultText="#ffffff"
+            />
+          </div>
+          <div className="md:col-span-2">
+            <Field label="Banner Color / Gradient Theme" dark={dark}>
+              <ThemeSwatches
+                value={paySettings.payBannerTheme || 'royal'}
+                onChange={(payBannerTheme) => setPaySettings({ ...paySettings, payBannerTheme })}
+                dark={dark}
+              />
+            </Field>
+          </div>
+        </div>
+
+        <div className="flex justify-end pt-1">
+          <PillSaveBtn label="Save Payment UI" dark={dark} onClick={onSaveSettings} />
         </div>
       </div>
 
